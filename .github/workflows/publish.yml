@@ -1,0 +1,25 @@
+name: Registry
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    if: github.repository == 'GeoffreyKnobloch/configskiff-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check release integrity
+        run: |
+          curl -fsSL "$(jq -r '.packages[0].identifier' server.json)" -o configskiff-mcp.mcpb
+          echo "$(jq -r '.packages[0].fileSha256' server.json)  configskiff-mcp.mcpb" | sha256sum --check
+      - name: Publish with a short-lived identity
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.53/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'b9517fc6841361743e14153002a62c0ffc1ec69e51579427cfcd7715bfa7edfa  publisher.tar.gz' | sha256sum --check
+          tar -xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
