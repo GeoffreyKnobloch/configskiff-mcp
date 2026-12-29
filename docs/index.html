@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ConfigSkiff MCP by NEANT TV | Antigravity to Codex MCP converter</title>
+  <meta name="description" content="Convert selected Antigravity mcp_config.json entries to Codex TOML offline. Try a sample, choose tools and preview the result. Free CLI and read-only MCP server.">
+  <meta name="theme-color" content="#090c10">
+  <link rel="canonical" href="https://geoffreyknobloch.github.io/configskiff-mcp/">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <meta property="og:url" content="https://geoffreyknobloch.github.io/configskiff-mcp/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ConfigSkiff MCP by NEANT TV">
+  <meta property="og:description" content="Move an MCP server from JSON to TOML offline. Pick the tools you need and keep sign-ins separate.">
+  <meta property="og:image" content="https://geoffreyknobloch.github.io/configskiff-mcp/social.png">
+  <meta property="og:image:alt" content="ConfigSkiff MCP by NEANT TV, an offline JSON to TOML converter.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"ConfigSkiff MCP","author":{"@type":"Organization","name":"NEANT TV","url":"https://neant.tv"},"codeRepository":"https://github.com/GeoffreyKnobloch/configskiff-mcp","url":"https://geoffreyknobloch.github.io/configskiff-mcp/","programmingLanguage":"JavaScript","license":"https://spdx.org/licenses/MIT.html","image":"https://geoffreyknobloch.github.io/configskiff-mcp/social.png","description":"An offline Antigravity to Codex MCP configuration converter."}</script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><img src="logo.svg" alt="" width="42" height="42">ConfigSkiff <b>MCP</b></a>
+    <nav><a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#readme">Docs</a><a href="https://github.com/GeoffreyKnobloch/configskiff-mcp" class="star"><span aria-hidden="true">☆</span> Star the repo</a></nav>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="pitch">
+        <p class="eyebrow">Open source &nbsp; / &nbsp; By <a href="https://neant.tv/?utm_source=configskiff&amp;utm_medium=demo&amp;utm_campaign=developer_tools">NEANT TV</a></p>
+        <h1>Convert MCP config<br>from <em>JSON to TOML.</em></h1>
+        <p class="lead">Choose which tools to bring along. ConfigSkiff builds a configuration you can review offline. Each client keeps its own sign-in.</p>
+        <div class="actions">
+          <a class="primary" href="https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb">Download MCP bundle <span aria-hidden="true">↓</span></a>
+          <a class="link" href="#cli">Use the CLI <span aria-hidden="true">↘</span></a>
+        </div>
+        <p class="details">v1.0.0 &nbsp; / &nbsp; MIT license &nbsp; / &nbsp; Zero dependencies</p>
+      </div>
+      <div class="demo" id="demo">
+        <div class="bar"><span class="dot"></span> Interactive demo <span class="muted">Sample data</span></div>
+        <div class="body">
+          <div class="label"><strong>01</strong> mcp_config.json</div>
+          <pre class="source"><code>{
+  "mcpServers": {
+    "monitor": {
+      "serverUrl": <i>"https://monitor.example/mcp"</i>
+    }
+  }
+}</code></pre>
+          <fieldset>
+            <legend class="label"><strong>02</strong> Select tools</legend>
+            <label><input type="checkbox" value="list_metrics" checked> list_metrics</label>
+            <label><input type="checkbox" value="read_summary" checked> read_summary</label>
+          </fieldset>
+          <div class="row"><span class="label"><strong>03</strong> config.toml</span><button id="copy" disabled>Copy TOML</button></div>
+          <pre id="preview" aria-live="polite">Enable JavaScript for the interactive preview.</pre>
+          <div class="hint">Fictional example. Your files stay on your device.</div>
+        </div>
+      </div>
+    </section>
+    <section class="guide" id="cli">
+      <p class="eyebrow">Command line</p>
+      <h2>Try it with a sample registry.</h2>
+      <p>Run this with Node.js 22 or later. The first run downloads the release. Conversions work offline.</p>
+      <div class="command"><code id="command">npx --yes https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp-1.0.0.tgz demo</code><button id="copy-cli">Copy command</button></div>
+      <p>For your own registry, <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#convert-your-own-entry">follow the setup guide</a>. Verify the HTTPS endpoint, select the tools you need and review the block before saving it.</p>
+    </section>
+    <details><summary>Which entries can I convert?</summary><p>Simple HTTPS domains ending in /mcp or /mcp/ are eligible. ConfigSkiff skips local commands, disabled entries and custom headers. See <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#supported-entries">supported entries</a> for the full list.</p></details>
+    <details><summary>Who can see my settings?</summary><p>This site uses sample data only. The CLI works locally and prints a preview. The MCP server returns labels and previews to your client, which may share them with a model. Keep secrets out of arguments and use the CLI directly for private data.</p></details>
+    <details><summary>How do I use the desktop bundle?</summary><p>Install the download in a compatible MCPB client. Choose a trusted registry directory. Use <code>list_entries</code> and <code>preview_toml</code> to review an entry. You can also <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#use-as-a-local-mcp-server">run the server manually</a>.</p></details>
+  </main>
+  <footer>
+    <a class="maker" href="https://neant.tv/?utm_source=configskiff&amp;utm_medium=footer&amp;utm_campaign=developer_tools">By NEANT TV ↗</a>
+    <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest">Checksums</a>
+    <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp/issues">Feedback</a>
+    <button id="share">Copy demo link</button>
+  </footer>
+  <div id="status" role="status"></div>
+</body>
+</html>

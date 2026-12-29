@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "monitor": {
+      "serverUrl": "https://monitor.example/mcp"
+    }
+  }
+}

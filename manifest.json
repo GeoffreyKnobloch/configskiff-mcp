@@ -1,0 +1,52 @@
+{
+  "manifest_version": "0.3",
+  "name": "configskiff-mcp",
+  "display_name": "ConfigSkiff MCP by NEANT TV",
+  "version": "1.0.0",
+  "description": "Preview a local MCP configuration as TOML with an explicit tool selection.",
+  "author": {
+    "name": "NEANT TV",
+    "url": "https://neant.tv"
+  },
+  "homepage": "https://geoffreyknobloch.github.io/configskiff-mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GeoffreyKnobloch/configskiff-mcp.git"
+  },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/handoff.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/handoff.mjs",
+        "serve",
+        "${user_config.root}"
+      ]
+    }
+  },
+  "user_config": {
+    "root": {
+      "type": "directory",
+      "title": "Registry directory",
+      "description": "Choose a trusted directory containing mcp_config.json or plugins. Your client can see entry labels.",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "list_entries",
+      "description": "List entry labels and eligibility."
+    },
+    {
+      "name": "preview_toml",
+      "description": "Preview an eligible server with selected tools as TOML."
+    }
+  ],
+  "compatibility": {
+    "runtimes": {
+      "node": ">=22"
+    }
+  }
+}

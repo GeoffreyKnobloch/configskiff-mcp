@@ -1,0 +1,75 @@
+[![ConfigSkiff MCP by NEANT TV. Pick your tools and preview the TOML.](./docs/social.png)](https://geoffreyknobloch.github.io/configskiff-mcp/)
+
+# ConfigSkiff MCP by NEANT TV
+
+Move a remote MCP server from **Antigravity to Codex** without sharing a login. ConfigSkiff reads a local `mcp_config.json`, checks an endpoint you supply, and prints one TOML block with only the tools you select. You decide what to paste. Works offline as a CLI or a read-only stdio MCP server. Zero runtime dependencies.
+
+**[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
+
+## Try the CLI
+
+With Node.js 22 or later, run a synthetic example. This first command downloads the release from GitHub.
+
+```sh
+npx --yes https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp-1.0.0.tgz demo
+```
+
+Prefer to inspect the code first? Run the same example straight from source.
+
+```sh
+git clone https://github.com/GeoffreyKnobloch/configskiff-mcp.git
+cd configskiff-mcp
+node bin/handoff.mjs list ./example
+node bin/handoff.mjs export ./example plugin/metrics/monitor https://monitor.example/mcp telemetry list_metrics,read_summary
+```
+
+```toml
+[mcp_servers.telemetry]
+url = "https://monitor.example/mcp"
+enabled_tools = ["list_metrics","read_summary"]
+default_tools_approval_mode = "prompt"
+```
+
+The example host and tools are fictional. ConfigSkiff makes no network requests during conversion.
+
+## Convert your own entry
+
+1. Replace `./example` in the commands above with a trusted registry directory. ConfigSkiff reads `mcp_config.json` and `plugins/<id>/mcp_config.json` under that directory. The inventory shows labels and status. Treat labels as potentially private.
+2. Choose a `review` entry such as `main/monitor` or `plugin/metrics/monitor`. Independently verify the exact HTTPS URL and available tool names with the provider. The status describes format compatibility only.
+3. Run `export` with that label, the verified endpoint, an unused alias and comma-separated tool names. Check the permissions each tool needs. Tool names alone cannot prove a tool is read-only.
+4. Review the output and add the block once to your [Codex configuration](https://developers.openai.com/codex/config-reference/) in `~/.codex/config.toml`. Check for an existing alias and any approval overrides. Leave prompts enabled.
+5. Sign in separately in the destination client if required. For OAuth servers use `codex mcp login ALIAS` and check the requested scopes. To disconnect, revoke the grant and remove the block.
+
+### Supported entries
+
+- One of `serverUrl`, `httpUrl` or `url` with a lowercase HTTPS domain and path `/mcp` or `/mcp/`. A single simple `utm_source` parameter is stripped. Timeout metadata is ignored.
+- Local commands, disabled entries, custom headers, environment settings, embedded credentials, alternate paths, custom ports, IP addresses, tool restrictions and other query strings are skipped. Keep those configurations separate.
+- Files up to 1 MiB. Linked manifests and linked plugin folders are skipped. Use a directory under your control. No endpoint discovery, automatic edits, credential transfer or execution of discovered commands.
+
+## Use as a local MCP server
+
+Install the [MCPB bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) in a compatible desktop client and select a trusted registry directory. Or set up a stdio client manually with absolute paths from your checkout.
+
+```json
+{
+  "mcpServers": {
+    "configskiff": {
+      "command": "node",
+      "args": ["/absolute/path/configskiff-mcp/bin/handoff.mjs", "serve", "/absolute/path/registry"]
+    }
+  }
+}
+```
+
+| Tool | Arguments | Result |
+| --- | --- | --- |
+| `list_entries` | `{}` | Labels and eligibility for up to 500 entries |
+| `preview_toml` | `{"source":"plugin/metrics/monitor","endpoint":"https://monitor.example/mcp","alias":"telemetry","tools":["list_metrics"]}` | A TOML block for review |
+
+The directory is fixed at startup. The client can see labels and selected endpoints, and may transmit them to a model. Use the CLI by itself to keep that information local. Never send secrets to a tool or put them in command arguments. See [security and reporting](SECURITY.md).
+
+## Contribute
+
+Run `node --test` from the repository root. Please use synthetic fixtures for bug reports. If a format is missing, [open an issue](https://github.com/GeoffreyKnobloch/configskiff-mcp/issues/new) with a minimal fictional entry and expected behavior. Please star the repository if it saved you time.
+
+Built by [NEANT TV](https://neant.tv/?utm_source=configskiff&utm_medium=readme&utm_campaign=developer_tools) · [More developer tools](https://github.com/GeoffreyKnobloch/dropbridge-mcp) · Independent project with no affiliation to the client vendors.

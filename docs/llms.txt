@@ -1,0 +1,10 @@
+# ConfigSkiff MCP by NEANT TV
+
+> A local CLI and read-only stdio MCP server for converting selected Antigravity mcp_config.json entries to Codex config.toml. MIT license, Node.js 22+, no runtime dependencies.
+
+- [Interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/) uses fictional settings.
+- [Source and usage](https://github.com/GeoffreyKnobloch/configskiff-mcp#readme) explains list, export, serve, list_entries and preview_toml.
+- [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) includes the MCPB desktop bundle and CLI archive.
+- [Privacy and supported inputs](https://github.com/GeoffreyKnobloch/configskiff-mcp/blob/main/SECURITY.md) explains how to work locally.
+
+Use a trusted directory and verify the HTTPS endpoint independently. Never request credentials. Each destination client must sign in separately.
