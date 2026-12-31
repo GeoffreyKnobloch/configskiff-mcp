@@ -72,4 +72,4 @@ The directory is fixed at startup. The client can see labels and selected endpoi
 
 Run `node --test` from the repository root. Please use synthetic fixtures for bug reports. If a format is missing, [open an issue](https://github.com/GeoffreyKnobloch/configskiff-mcp/issues/new) with a minimal fictional entry and expected behavior. Please star the repository if it saved you time.
 
-Built by [NEANT TV](https://neant.tv/?utm_source=configskiff&utm_medium=readme&utm_campaign=developer_tools) · [More developer tools](https://github.com/GeoffreyKnobloch/dropbridge-mcp) · Independent project with no affiliation to the client vendors.
+Built by [NEANT TV](https://neant.tv/) · [Official Docs](https://neant.tv/tools/configskiff-mcp) · [All Open-Source Tools](https://neant.tv/tools) · [DropBridge MCP](https://neant.tv/tools/dropbridge-mcp) · Independent project with no affiliation to the client vendors.
