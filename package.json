@@ -16,8 +16,8 @@
     "node": ">=22"
   },
   "bin": {
-    "configskiff-mcp": "./bin/handoff.mjs",
-    "configskiff": "./bin/handoff.mjs"
+    "configskiff-mcp": "bin/handoff.mjs",
+    "configskiff": "bin/handoff.mjs"
   },
   "files": [
     "bin",
