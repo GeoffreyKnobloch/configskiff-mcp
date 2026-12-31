@@ -3,13 +3,42 @@
   "name": "io.github.GeoffreyKnobloch/configskiff-mcp",
   "title": "ConfigSkiff MCP by NEANT TV",
   "description": "Convert Antigravity MCP entries to Codex TOML offline with a tool allowlist and approval prompts.",
-  "version": "1.0.0",
-  "websiteUrl": "https://geoffreyknobloch.github.io/configskiff-mcp/",
+  "version": "1.0.1",
+  "websiteUrl": "https://neant.tv/tools/configskiff-mcp",
   "repository": {
     "url": "https://github.com/GeoffreyKnobloch/configskiff-mcp",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://neant.tv/icon-512.png",
+      "mimeType": "image/png"
+    }
+  ],
   "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "configskiff-mcp",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "serve",
+          "description": "Start ConfigSkiff as a read-only stdio MCP server."
+        },
+        {
+          "type": "positional",
+          "valueHint": "registry_dir",
+          "description": "Trusted local directory containing mcp_config.json or plugins.",
+          "format": "filepath",
+          "isRequired": true
+        }
+      ]
+    },
     {
       "registryType": "mcpb",
       "identifier": "https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb",

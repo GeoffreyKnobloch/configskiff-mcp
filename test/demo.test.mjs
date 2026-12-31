@@ -23,8 +23,11 @@ test("bundle opens the registry selected by the operator at startup", async () =
   const manifest = json("manifest.json");
   const pkg = json("package.json");
   const catalog = json("server.json");
+  const npmPkg = catalog.packages.find(p => p.registryType === "npm");
   assert.equal(manifest.version, pkg.version);
-  assert.equal(catalog.version, pkg.version);
+  assert.equal(npmPkg?.identifier, pkg.name);
+  assert.equal(npmPkg?.version, pkg.version);
+  assert.match(catalog.version, /^\d+\.\d+\.\d+/);
   assert.equal(catalog.name, pkg.mcpName);
   assert.equal(manifest.user_config.root.required, true);
   const { command, args } = manifest.server.mcp_config;

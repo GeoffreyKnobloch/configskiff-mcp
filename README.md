@@ -2,21 +2,29 @@
 
 # ConfigSkiff MCP by NEANT TV
 
+[![npm](https://img.shields.io/npm/v/configskiff-mcp)](https://www.npmjs.com/package/configskiff-mcp)
 [![GeoffreyKnobloch/configskiff-mcp MCP server](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp/badges/score.svg)](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp)
 
 Move a remote MCP server from **Antigravity to Codex** without sharing a login. ConfigSkiff reads a local `mcp_config.json`, checks an endpoint you supply, and prints one TOML block with only the tools you select. You decide what to paste. Works offline as a CLI or a read-only stdio MCP server. Zero runtime dependencies.
 
-**[Official docs](https://neant.tv/tools/configskiff-mcp)** · **[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
+**[Official docs](https://neant.tv/tools/configskiff-mcp)** · **[npm package](https://www.npmjs.com/package/configskiff-mcp)** · **[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle (.mcpb)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
 
-## Try the CLI
+## Quick Start (CLI)
 
-With Node.js 22 or later, run a synthetic example. This first command downloads the release from GitHub.
+With Node.js 22 or later, run the synthetic demo straight from npm:
 
 ```sh
-npx --yes https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp-1.0.0.tgz demo
+npx -y configskiff-mcp demo
 ```
 
-Prefer to inspect the code first? Run the same example straight from source.
+Or inspect and export from a local registry directory:
+
+```sh
+npx -y configskiff-mcp list ./example
+npx -y configskiff-mcp export ./example plugin/metrics/monitor https://monitor.example/mcp telemetry list_metrics,read_summary
+```
+
+Prefer to inspect the code first? Run the same example straight from source:
 
 ```sh
 git clone https://github.com/GeoffreyKnobloch/configskiff-mcp.git
@@ -50,18 +58,20 @@ The example host and tools are fictional. ConfigSkiff makes no network requests 
 
 ## Use as a local MCP server
 
-Install the [MCPB bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) in a compatible desktop client and select a trusted registry directory. Or set up a stdio client manually with absolute paths from your checkout.
+Add ConfigSkiff to your MCP client config (`mcp_config.json`) via `npx`:
 
 ```json
 {
   "mcpServers": {
     "configskiff": {
-      "command": "node",
-      "args": ["/absolute/path/configskiff-mcp/bin/handoff.mjs", "serve", "/absolute/path/registry"]
+      "command": "npx",
+      "args": ["-y", "configskiff-mcp", "serve", "/absolute/path/registry"]
     }
   }
 }
 ```
+
+Or install the [MCPB bundle (`.mcpb`)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) in a compatible desktop client and select a trusted registry directory, or point `"command": "node"` at your local checkout (`bin/handoff.mjs`). Full docs live at [neant.tv/tools/configskiff-mcp](https://neant.tv/tools/configskiff-mcp).
 
 | Tool | Arguments | Result |
 | --- | --- | --- |
