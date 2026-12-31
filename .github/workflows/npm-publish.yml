@@ -1,0 +1,34 @@
+name: Publish to npm (OIDC Trusted Publishing)
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-npm:
+    if: github.repository == 'GeoffreyKnobloch/configskiff-mcp'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Run test suite
+        run: npm test
+
+      - name: Publish to npm via OIDC Trusted Publishing
+        run: npm publish --provenance --access public
+        env:
+          NPM_CONFIG_PROVENANCE: "true"
