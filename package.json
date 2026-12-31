@@ -1,6 +1,6 @@
 {
   "name": "configskiff-mcp",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "mcpName": "io.github.GeoffreyKnobloch/configskiff-mcp",
   "description": "ConfigSkiff MCP by NEANT TV converts selected local MCP registry entries to TOML offline.",
   "author": { "name": "NEANT TV", "url": "https://neant.tv" },

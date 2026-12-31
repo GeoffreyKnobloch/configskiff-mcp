@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "configskiff-mcp",
   "display_name": "ConfigSkiff MCP by NEANT TV",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Preview a local MCP configuration as TOML with an explicit tool selection.",
   "author": {
     "name": "NEANT TV",

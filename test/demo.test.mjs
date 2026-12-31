@@ -47,3 +47,13 @@ test("bundle opens the registry selected by the operator at startup", async () =
   assert.deepEqual(list.tools.map(t => t.name), manifest.tools.map(t => t.name));
   assert.deepEqual(JSON.parse(rows.content[0].text), [{source:"plugin/metrics/monitor",status:"review"}]);
 });
+
+test("Dockerfile exposes a lean Node 22 stdio entrypoint with example registry default", () => {
+  const dockerfile = readFileSync(relative("Dockerfile"), "utf8");
+  assert.match(dockerfile, /^FROM node:22-alpine$/m);
+  assert.match(dockerfile, /COPY bin \.\/bin/);
+  assert.match(dockerfile, /COPY src \.\/src/);
+  assert.match(dockerfile, /COPY example \.\/example/);
+  assert.match(dockerfile, /ENTRYPOINT \["node", "\/app\/bin\/handoff\.mjs"\]/);
+  assert.match(dockerfile, /CMD \["serve", "\/app\/example"\]/);
+});

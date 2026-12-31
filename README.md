@@ -7,7 +7,7 @@
 
 Move a remote MCP server from **Antigravity to Codex** without sharing a login. ConfigSkiff reads a local `mcp_config.json`, checks an endpoint you supply, and prints one TOML block with only the tools you select. You decide what to paste. Works offline as a CLI or a read-only stdio MCP server. Zero runtime dependencies.
 
-**[Official docs](https://neant.tv/tools/configskiff-mcp)** · **[npm package](https://www.npmjs.com/package/configskiff-mcp)** · **[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle (.mcpb)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
+**[Official docs](https://neant.tv/tools/configskiff-mcp)** · **[npm package](https://www.npmjs.com/package/configskiff-mcp)** · **[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle (.mcpb)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.2/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
 
 ## Quick Start (CLI)
 
@@ -71,7 +71,7 @@ Add ConfigSkiff to your MCP client config (`mcp_config.json`) via `npx`:
 }
 ```
 
-Or install the [MCPB bundle (`.mcpb`)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) in a compatible desktop client and select a trusted registry directory, or point `"command": "node"` at your local checkout (`bin/handoff.mjs`). Full docs live at [neant.tv/tools/configskiff-mcp](https://neant.tv/tools/configskiff-mcp).
+Or install the [MCPB bundle (`.mcpb`)](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.2/configskiff-mcp.mcpb) in a compatible desktop client and select a trusted registry directory, run the bundled `Dockerfile` (`docker build -t configskiff-mcp . && docker run -i --rm configskiff-mcp`), or point `"command": "node"` at your local checkout (`bin/handoff.mjs`). Full docs live at [neant.tv/tools/configskiff-mcp](https://neant.tv/tools/configskiff-mcp).
 
 | Tool | Arguments | Result |
 | --- | --- | --- |

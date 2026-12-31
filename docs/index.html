@@ -31,10 +31,10 @@
         <h1>Convert MCP config<br>from <em>JSON to TOML.</em></h1>
         <p class="lead">Choose which tools to bring along. ConfigSkiff builds a configuration you can review offline. Each client keeps its own sign-in.</p>
         <div class="actions">
-          <a class="primary" href="https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb">Download MCP bundle <span aria-hidden="true">↓</span></a>
+          <a class="primary" href="https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.2/configskiff-mcp.mcpb">Download MCP bundle <span aria-hidden="true">↓</span></a>
           <a class="link" href="#cli">Use the CLI <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="details">v1.0.0 &nbsp; / &nbsp; MIT license &nbsp; / &nbsp; Zero dependencies</p>
+        <p class="details">v1.0.2 &nbsp; / &nbsp; MIT license &nbsp; / &nbsp; Zero dependencies</p>
       </div>
       <div class="demo" id="demo">
         <div class="bar"><span class="dot"></span> Interactive demo <span class="muted">Sample data</span></div>
@@ -62,7 +62,7 @@
       <p class="eyebrow">Command line</p>
       <h2>Try it with a sample registry.</h2>
       <p>Run this with Node.js 22 or later. The first run downloads the release. Conversions work offline.</p>
-      <div class="command"><code id="command">npx --yes https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp-1.0.0.tgz demo</code><button id="copy-cli">Copy command</button></div>
+      <div class="command"><code id="command">npx -y configskiff-mcp demo</code><button id="copy-cli">Copy command</button></div>
       <p>For your own registry, <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#convert-your-own-entry">follow the setup guide</a>. Verify the HTTPS endpoint, select the tools you need and review the block before saving it.</p>
     </section>
     <details><summary>Which entries can I convert?</summary><p>Simple HTTPS domains ending in /mcp or /mcp/ are eligible. ConfigSkiff skips local commands, disabled entries and custom headers. See <a href="https://github.com/GeoffreyKnobloch/configskiff-mcp#supported-entries">supported entries</a> for the full list.</p></details>

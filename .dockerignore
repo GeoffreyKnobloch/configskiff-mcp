@@ -1,0 +1,8 @@
+.git
+.github
+docs
+skills
+test
+*.tgz
+*.mcpb
+SHA256SUMS
