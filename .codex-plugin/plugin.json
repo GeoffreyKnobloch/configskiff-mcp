@@ -38,6 +38,8 @@
       "Export a scoped Codex TOML block with an explicit enabled_tools allowlist"
     ],
     "brandColor": "#070709",
-    "screenshots": []
+    "screenshots": [
+      "./docs/social.png"
+    ]
   }
 }

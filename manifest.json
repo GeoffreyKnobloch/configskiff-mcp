@@ -9,6 +9,8 @@
     "url": "https://neant.tv"
   },
   "homepage": "https://geoffreyknobloch.github.io/configskiff-mcp/",
+  "documentation": "https://neant.tv/tools/configskiff-mcp",
+  "icon": "docs/logo.svg",
   "repository": {
     "type": "git",
     "url": "https://github.com/GeoffreyKnobloch/configskiff-mcp.git"
