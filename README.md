@@ -2,9 +2,11 @@
 
 # ConfigSkiff MCP by NEANT TV
 
+[![GeoffreyKnobloch/configskiff-mcp MCP server](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp/badges/score.svg)](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp)
+
 Move a remote MCP server from **Antigravity to Codex** without sharing a login. ConfigSkiff reads a local `mcp_config.json`, checks an endpoint you supply, and prints one TOML block with only the tools you select. You decide what to paste. Works offline as a CLI or a read-only stdio MCP server. Zero runtime dependencies.
 
-**[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
+**[Official docs](https://neant.tv/tools/configskiff-mcp)** · **[Try the interactive demo](https://geoffreyknobloch.github.io/configskiff-mcp/)** · [Download the MCP bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/download/v1.0.0/configskiff-mcp.mcpb) · [Release and checksums](https://github.com/GeoffreyKnobloch/configskiff-mcp/releases/latest) · [MIT license](LICENSE)
 
 ## Try the CLI
 
@@ -67,6 +69,19 @@ Install the [MCPB bundle](https://github.com/GeoffreyKnobloch/configskiff-mcp/re
 | `preview_toml` | `{"source":"plugin/metrics/monitor","endpoint":"https://monitor.example/mcp","alias":"telemetry","tools":["list_metrics"]}` | A TOML block for review |
 
 The directory is fixed at startup. The client can see labels and selected endpoints, and may transmit them to a model. Use the CLI by itself to keep that information local. Never send secrets to a tool or put them in command arguments. See [security and reporting](SECURITY.md).
+
+## Add the Agent Skill (skills.sh)
+
+```sh
+npx skills add GeoffreyKnobloch/configskiff-mcp
+```
+
+## Inspect on Glama
+
+View the [ConfigSkiff MCP listing on Glama](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp) to:
+
+- browse the server's tools and check its quality score
+- test the server online using [MCP Inspector](https://glama.ai/mcp/inspector)
 
 ## Contribute
 
