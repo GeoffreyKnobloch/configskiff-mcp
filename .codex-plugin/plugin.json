@@ -7,6 +7,8 @@
     "url": "https://github.com/GeoffreyKnobloch"
   },
   "homepage": "https://neant.tv/tools/configskiff-mcp",
+  "documentationUrl": "https://neant.tv/tools/configskiff-mcp",
+  "icon": "./assets/logo.svg",
   "repository": "https://github.com/GeoffreyKnobloch/configskiff-mcp",
   "license": "MIT",
   "keywords": [
