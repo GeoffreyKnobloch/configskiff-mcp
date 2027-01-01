@@ -6,6 +6,7 @@
 [![GeoffreyKnobloch/configskiff-mcp MCP server](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp/badges/score.svg)](https://glama.ai/mcp/servers/GeoffreyKnobloch/configskiff-mcp)
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-geoffreyknobloch-configskiff-mcp-f1ec65e3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-geoffreyknobloch-configskiff-mcp-f1ec65e3)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/geoffreyknobloch/configskiff-mcp)
+[![HOL Guard](https://hol.org/api/registry/badges/plugin?slug=io.github.geoffreyknobloch%2Fconfigskiff-mcp&metric=release&format=svg)](https://hol.org/registry/plugins/io.github.geoffreyknobloch%2Fconfigskiff-mcp?utm_source=hol_marketplace&utm_medium=plugins_badge&utm_campaign=plugins&utm_content=io.github.geoffreyknobloch%2Fconfigskiff-mcp)
 
 
 Move a remote MCP server from **Antigravity to Codex** without sharing a login. ConfigSkiff reads a local `mcp_config.json`, checks an endpoint you supply, and prints one TOML block with only the tools you select. You decide what to paste. Works offline as a CLI or a read-only stdio MCP server. Zero runtime dependencies.
