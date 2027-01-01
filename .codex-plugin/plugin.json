@@ -38,6 +38,8 @@
       "Export a scoped Codex TOML block with an explicit enabled_tools allowlist"
     ],
     "brandColor": "#070709",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
     "screenshots": [
       "./docs/social.png"
     ]

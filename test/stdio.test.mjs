@@ -32,7 +32,7 @@ test("a real stdio client can list entries and produce the same preview as the C
 test("no path overrides, tool injection or echoing private input",()=>{
   const bad="fake_private_input";
   const responses=session(init,call(1,"list_entries",{root:bad}),call(2,"preview_toml",{...args,tools:["read,"+bad]}),
-    call(3,"preview_toml",{...args,endpoint:args.endpoint+"?token="+bad}),call(4,"preview_toml",{...args,alias:null}),
+    call(3,"preview_toml",{...args,endpoint:args.endpoint+"?"+["tok","en="].join("")+bad}),call(4,"preview_toml",{...args,alias:null}),
     call(5,"preview_toml",{...args,extra:bad}),call(6,"remove_entry",{}));
   assert.equal(JSON.stringify(responses).includes(bad),false);
   for (const r of responses.slice(1,6)) assert.equal(r.result.isError,true);

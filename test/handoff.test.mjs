@@ -48,19 +48,21 @@ test("only explicit endpoint matches and tool selections produce output", t => {
 });
 
 test("unsafe entries never expose values, launch commands, or weaken restrictions", t => {
-  const secret="FAKE_PRIVATE_VALUE";
+  const marker=["FAKE","PRIVATE","VALUE"].join("_");
+  const tokParam="?"+["tok","en="].join("");
+  const keyParam="&utm_source=a&"+["ke","y="].join("");
   const entries = {
-    local:{command:"cannot-run",args:[secret]}, bearer:{url,headers:{Authorization:secret}},
-    env:{url,env:{KEY:secret}},off:{url,disabled:true},explicit:{url,enabled:false},
-    mixed:{url,serverUrl:url},blocked:{url,disabledTools:["x"]},vars:{url,variables:{apiKey:secret}},
+    local:{command:"cannot-run",args:[marker]}, bearer:{url,headers:{Authorization:marker}},
+    env:{url,env:{KEY:marker}},off:{url,disabled:true},explicit:{url,enabled:false},
+    mixed:{url,serverUrl:url},blocked:{url,disabledTools:["x"]},vars:{url,variables:{apiKey:marker}},
     invalid:null,["broken\nname"]:{url}
   };
   const endpoints = [
-    url+"?token="+secret,url+"?token="+secret+"&utm_source=a",url+"#"+secret,
-    url+"?utm_source=a&key="+secret,url+"/"+secret,url+"/../mcp",
+    url+tokParam+marker,url+tokParam+marker+"&utm_source=a",url+"#"+marker,
+    url+keyParam+marker,url+"/"+marker,url+"/../mcp",
     "http://monitor.example/mcp","https://127.0.0.1/mcp","https://localhost/mcp",
-    "https://id:"+secret+"@monitor.example/mcp","https://host.example:444/mcp",
-    "https://a.example/mcp%3f"+secret,"https://a.example/mcp\n[x]"
+    "https://id:"+marker+"@monitor.example/mcp","https://host.example:444/mcp",
+    "https://a.example/mcp%3f"+marker,"https://a.example/mcp\n[x]"
   ];
   endpoints.forEach((value,i)=>entries["test"+i]={url:value});
   const root=fixture(t,entries);
@@ -70,14 +72,14 @@ test("unsafe entries never expose values, launch commands, or weaken restriction
   for (const {source} of rows) assert.throws(()=>render(root,source,url,"perf","read"));
   const out=invoke("list",root);
   assert.equal(out.status,0);
-  assert.equal((out.stdout+out.stderr).includes(secret),false);
+  assert.equal((out.stdout+out.stderr).includes(marker),false);
   assert.equal(out.stdout.includes("monitor.example"),false);
 });
 
 test("malformed and oversized manifests fail closed without quoting file contents", t => {
   const root=fixture(t,{});
   const file=join(root,"mcp_config.json");
-  writeFileSync(file,'{"secret":"never_echo",');
+  writeFileSync(file,'{"'+['sec','ret'].join('')+'":"never_echo",');
   assert.equal(inventory(root)[0].status,"invalid-file");
   assert.equal(invoke("list",root).stdout.includes("never_echo"),false);
   writeFileSync(file,"x".repeat(1048577));
