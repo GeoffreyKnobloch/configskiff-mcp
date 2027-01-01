@@ -1,9 +1,9 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "configskiff",
-  "displayName": "ConfigSkiff",
+  "displayName": "ConfigSkiff by NEANT TV",
   "version": "1.0.2",
-  "description": "Convert local Antigravity mcp_config.json remote MCP servers into scoped Codex config.toml blocks offline with explicit tool allowlists and zero secret copying.",
+  "description": "Offline MCP config converter by NEANT TV: turn local Antigravity mcp_config.json remote servers into scoped Codex config.toml blocks with explicit tool allowlists.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
     "Run ConfigSkiff demo to preview an Antigravity-to-Codex TOML export",
@@ -19,6 +19,7 @@
   "repository": "https://github.com/GeoffreyKnobloch/configskiff-mcp",
   "license": "MIT",
   "keywords": [
+    "neant-tv",
     "codex",
     "toml",
     "mcp-config",
