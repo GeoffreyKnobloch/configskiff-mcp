@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "configskiff",
+  "displayName": "ConfigSkiff",
+  "version": "1.0.2",
+  "description": "Convert local Antigravity mcp_config.json remote MCP servers into scoped Codex config.toml blocks offline with explicit tool allowlists and zero secret copying.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run ConfigSkiff demo to preview an Antigravity-to-Codex TOML export",
+    "List remote HTTPS MCP servers in my local Antigravity config folder with ConfigSkiff",
+    "Preview a scoped Codex config.toml block with an explicit enabled_tools allowlist"
+  ],
+  "author": {
+    "name": "NEANT TV",
+    "email": "contact@neant.tv",
+    "url": "https://neant.tv"
+  },
+  "homepage": "https://neant.tv/tools/configskiff-mcp",
+  "repository": "https://github.com/GeoffreyKnobloch/configskiff-mcp",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "toml",
+    "mcp-config",
+    "migration",
+    "offline",
+    "developer-tools"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "configskiff": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/bin/handoff.mjs",
+        "serve",
+        "${CONFIGSKIFF_ROOT}"
+      ],
+      "variables": [
+        {
+          "name": "CONFIGSKIFF_ROOT",
+          "title": "Trusted Config Directory",
+          "description": "Absolute path to your local Antigravity config folder containing mcp_config.json or plugins.",
+          "link": "https://neant.tv/tools/configskiff-mcp"
+        }
+      ]
+    }
+  }
+}

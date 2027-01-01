@@ -82,6 +82,12 @@ Or install the [MCPB bundle (`.mcpb`)](https://github.com/GeoffreyKnobloch/confi
 
 The directory is fixed at startup. The client can see labels and selected endpoints, and may transmit them to a model. Use the CLI by itself to keep that information local. Never send secrets to a tool or put them in command arguments. See [security and reporting](SECURITY.md).
 
+## Install as a Google Antigravity Plugin
+
+```sh
+agy plugin install https://github.com/GeoffreyKnobloch/configskiff-mcp
+```
+
 ## Add the Agent Skill (skills.sh)
 
 ```sh
